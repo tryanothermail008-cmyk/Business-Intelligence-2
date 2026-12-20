@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Decision Layer - case-first decision intelligence for large companies. Finds revenue leakage on top of your existing data and BI tools.">
+  <meta name="theme-color" content="#0d6e5c">
+  <title>Decision Layer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d6e5c'/><path d='M8 21h3.5v3H8zm6-6h3.5v9H14zm6-6h3.5v15H20z' fill='white'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=8.4">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Public welcome homepage (first paint — hydrated by welcome.js; also hosts sign-in/reset when opened explicitly) -->
+  <div id="auth-root" class="pub-root">
+    <header class="pub-header">
+      <a class="pub-brand" href="#/welcome" aria-label="Decision Layer">
+        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0d6e5c"/><path d="M8 21h3.5v3H8zm6-6h3.5v9H14zm6-6h3.5v15H20z" fill="#fff"/></svg>
+        <span>Decision Layer</span>
+      </a>
+      <nav class="pub-nav" aria-label="Primary">
+        <a href="#pub-how">How it works</a>
+        <a href="#pub-samples">Sample cases</a>
+        <a href="#pub-trust">Security</a>
+      </nav>
+      <div class="pub-header-actions">
+        <a class="btn btn-primary btn-sm pub-signin-btn" href="#/login">Sign in</a>
+      </div>
+    </header>
+    <main class="pub-main">
+      <section class="pub-hero">
+        <div class="pub-hero-copy">
+          <p class="pub-eyebrow">Case-first decision intelligence</p>
+          <h1 class="pub-hero-title">Find the money your company is losing, decide what to do, and prove it came back.</h1>
+          <p class="pub-hero-sub">Decision Layer sits on top of the data, spreadsheets, and reports you already use. Every finding becomes a clear case with an owner, an approval step, and separate tracking for money actually received.</p>
+          <div class="pub-hero-ctas">
+            <a class="btn btn-primary pub-cta" href="#/login">Sign in</a>
+            <a class="btn pub-cta" href="#/sample/1">See a sample case</a>
+          </div>
+        </div>
+        <div class="pub-hero-media">
+          <img src="/assets/auth-hero.jpg" alt="Modern executive architectural atrium" referrerpolicy="no-referrer" loading="eager">
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Application shell -->
+  <div id="app-root" class="app-root" hidden>
+    <header class="topbar">
+      <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="#/cases" aria-label="Decision Layer home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0d6e5c"/><path d="M8 21h3.5v3H8zm6-6h3.5v9H14zm6-6h3.5v15H20z" fill="#fff"/></svg>
+        </span>
+        <span class="brand-name">Decision Layer</span>
+      </a>
+      <span class="company-meta">
+        <span class="company-name" id="company-name"></span>
+        <span class="sample-label" id="company-sample-badge" hidden title="This company runs on clearly-labelled sample data">Sample data</span>
+      </span>
+
+      <div class="topbar-spacer"></div>
+
+      <button class="search-trigger" id="search-trigger" aria-label="Search everything">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search</span>
+        <kbd aria-hidden="true">/</kbd>
+      </button>
+
+      <button class="icon-btn" id="theme-toggle" aria-label="Switch between light, dark and high-contrast themes" title="Switch theme (t)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button class="icon-btn" id="help-btn" aria-label="Help and keyboard shortcuts" title="Shortcuts &amp; help (?)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+      </button>
+
+      <div class="user-menu-wrap">
+        <button class="user-btn" id="user-btn" aria-haspopup="menu" aria-expanded="false">
+          <span class="avatar" id="user-avatar" aria-hidden="true">?</span>
+          <span class="user-btn-text">
+            <strong id="user-name">…</strong>
+            <small id="user-role"></small>
+          </span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="menu" id="user-menu" role="menu" hidden>
+          <a role="menuitem" href="#/welcome">Welcome page</a>
+          <a role="menuitem" href="#/home">Home</a>
+          <a role="menuitem" href="#/cases">Cases</a>
+          <a role="menuitem" href="#/portfolio">Portfolio</a>
+          <a role="menuitem" href="#/settings">Settings</a>
+          <a role="menuitem" href="#/profile">Profile &amp; security</a>
+          <button role="menuitem" id="menu-shortcuts">Keyboard shortcuts</button>
+          <button role="menuitem" id="menu-switch-user" hidden>Switch test user…</button>
+          <div class="menu-divider"></div>
+          <button role="menuitem" id="menu-logout" class="menu-danger">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="viewing-banner" id="viewing-banner" hidden></div>
+    <div class="offline-banner" id="offline-banner" hidden role="status">You are offline — showing the last view you opened. Changes will not save until you reconnect.</div>
+
+    <div class="shell">
+      <nav class="sidebar" id="sidebar" aria-label="Main">
+        <div class="nav-section-label">Workspace</div>
+        <ul class="nav-list">
+          <li><a href="#/cases" data-nav="cases">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
+            <span>Cases</span></a></li>
+          <li><a href="#/portfolio" data-nav="portfolio">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Portfolio</span></a></li>
+          <li><a href="#/home" data-nav="home">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+            <span>Attention</span></a></li>
+          <li><a href="#/findings" data-nav="findings">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span>Findings</span></a></li>
+          <li><a href="#/actions" data-nav="actions">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Actions</span></a></li>
+          <li><a href="#/reports" data-nav="reports">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            <span>Reports</span></a></li>
+        </ul>
+
+        <div class="nav-section-label">Intelligence</div>
+        <ul class="nav-list">
+          <li><a href="#/ask" data-nav="ask">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Ask</span></a></li>
+          <li><a href="#/forecast" data-nav="forecast">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+            <span>Forecast</span></a></li>
+          <li><a href="#/alerts" data-nav="alerts">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Alerts</span></a></li>
+        </ul>
+
+        <div class="nav-section-label">Dashboards</div>
+        <ul class="nav-list nav-compact">
+          <li><a href="#/dashboards/executive" data-nav="dash-executive"><span>Executive</span></a></li>
+          <li><a href="#/dashboards/finance" data-nav="dash-finance"><span>Finance</span></a></li>
+          <li><a href="#/dashboards/operations" data-nav="dash-operations"><span>Operations</span></a></li>
+          <li><a href="#/dashboards/department" data-nav="dash-department"><span>Department</span></a></li>
+          <li><a href="#/dashboards/data-health" data-nav="dash-data-health"><span>Data Health</span></a></li>
+        </ul>
+
+        <div class="nav-section-label">Manage</div>
+        <ul class="nav-list">
+          <li id="nav-data-li" hidden><a href="#/data" data-nav="data">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+            <span>Data</span></a></li>
+          <li id="nav-screening" hidden><a href="#/screening" data-nav="screening">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+            <span>Screening</span></a></li>
+          <li id="nav-admin" hidden>
+            <a href="#/admin/users" data-nav="admin">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            <span>Admin</span></a></li>
+        </ul>
+
+        <div class="sidebar-foot">
+          <a href="#/settings" data-nav="settings" class="foot-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+            Settings
+          </a>
+          <a href="#/profile" data-nav="profile" class="foot-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Profile &amp; security
+          </a>
+          <div class="phase-note" id="phase-note">Case-first workspace</div>
+        </div>
+      </nav>
+
+      <main class="main" id="main" tabindex="-1">
+        <div class="view" id="view"></div>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Main (phone)">
+      <a href="#/home" data-bnav="home"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><small>Home</small></a>
+      <a href="#/cases" data-bnav="cases"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><small>Cases</small></a>
+      <a href="#/actions" data-bnav="actions"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><small>Actions</small></a>
+      <a href="#/reports" data-bnav="reports"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><small>Reports</small></a>
+      <button id="more-sheet-btn" aria-expanded="false" aria-controls="more-sheet"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><small>More</small></button>
+    </nav>
+    <div class="more-sheet" id="more-sheet" hidden>
+      <a href="#/findings">Findings</a>
+      <a href="#/data">Data &amp; uploads</a>
+      <a href="#/screening">Screening</a>
+      <a href="#/dashboards/executive">Dashboards</a>
+      <a href="#/ask">Ask</a>
+      <a href="#/forecast">Forecast</a>
+      <a href="#/alerts">Alerts</a>
+      <a href="#/portfolio">Portfolio</a>
+      <a href="#/settings">Settings</a>
+      <a href="#/profile">Profile &amp; security</a>
+      <a href="#/admin/users" id="more-admin" hidden>Admin</a>
+      <button id="more-logout">Sign out</button>
+    </div>
+  </div>
+
+  <!-- overlays -->
+  <div class="search-overlay" id="search-overlay" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search cases, pages, datasets, people…" autocomplete="off" aria-label="Search">
+        <button class="icon-btn" id="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="/i18n.js?v=8.4" defer></script>
+  <script src="/welcome.js?v=8.4" defer></script>
+  <script src="/app.js?v=8.4" defer></script>
+  <script src="/cases.js?v=8.4" defer></script>
+  <script src="/upgrades.js?v=8.4" defer></script>
+</body>
+</html>

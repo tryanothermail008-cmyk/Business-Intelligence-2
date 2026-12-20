@@ -1,0 +1,25 @@
+name: Decision Layer CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - run: npm run lint
+      - run: npm run seed
+      - run: node --experimental-sqlite scripts/verify-security.js
+      - run: node --experimental-sqlite scripts/scenario-tests.js
+      - run: node --experimental-sqlite scripts/ui-smoke.js
+      - run: npm run restore-test
